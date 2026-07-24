@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>Project Kaf8 | Disaster Response Coordination</title>
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- =========================================================
+         LOGIN SCREEN
+    ========================================================== -->
+
+    <section id="loginScreen" class="login-screen">
+
+        <div class="login-card">
+
+            <div class="brand brand-center">
+                <div class="brand-mark">K8</div>
+
+                <div>
+                    <h1>Project Kaf8</h1>
+                    <p>Community Disaster Response Coordination</p>
+                </div>
+            </div>
+
+            <div class="login-divider"></div>
+
+            <h2>Welcome Back</h2>
+
+            <p class="login-description">
+                Sign in to manage participating churches,
+                capabilities, volunteers, and reports.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+
+                    <input
+                        id="loginUsername"
+                        type="text"
+                        placeholder="Enter username"
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+
+                    <input
+                        id="loginPassword"
+                        type="password"
+                        placeholder="Enter password"
+                        required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="loginRole">Demo Role</label>
+
+                    <select id="loginRole">
+                        <option value="Administrator">
+                            Administrator
+                        </option>
+
+                        <option value="Church Coordinator">
+                            Church Coordinator
+                        </option>
+
+                        <option value="Viewer">
+                            Viewer
+                        </option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary btn-full" type="submit">
+                    Sign In
+                </button>
+
+            </form>
+
+            <div class="demo-login">
+
+                <strong>Prototype Demo</strong>
+
+                <p>
+                    Enter any username and password.
+                    Select a role to preview role-based access.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         APPLICATION
+    ========================================================== -->
+
+    <div id="appShell" class="app-shell hidden">
+
+        <!-- SIDEBAR -->
+
+        <aside id="sidebar" class="sidebar">
+
+            <div class="sidebar-header">
+
+                <div class="brand">
+
+                    <div class="brand-mark">K8</div>
+
+                    <div class="brand-text">
+                        <strong>Project Kaf8</strong>
+                        <span>Disaster Response</span>
+                    </div>
+
+                </div>
+
+                <button
+                    id="sidebarClose"
+                    class="mobile-close"
+                    type="button"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <div class="nav-label">
+                    MAIN
+                </div>
+
+                <button
+                    class="nav-item active"
+                    data-page="dashboard"
+                >
+                    <span class="nav-icon">⌂</span>
+                    Dashboard
+                </button>
+
+
+                <div class="nav-label">
+                    MANAGEMENT
+                </div>
+
+                <button
+                    class="nav-item"
+                    data-page="churches"
+                >
+                    <span class="nav-icon">▣</span>
+                    Church Registration
+                </button>
+
+                <button
+                    class="nav-item"
+                    data-page="capabilities"
+                >
+                    <span class="nav-icon">◆</span>
+                    Capability Profile
+                </button>
+
+                <button
+                    class="nav-item"
+                    data-page="volunteers"
+                >
+                    <span class="nav-icon">♟</span>
+                    Volunteer Registry
+                </button>
+
+
+                <div class="nav-label">
+                    INFORMATION
+                </div>
+
+                <button
+                    class="nav-item"
+                    data-page="reports"
+                >
+                    <span class="nav-icon">▤</span>
+                    Reports
+                </button>
+
+
+                <div
+                    id="adminNavSection"
+                    class="admin-only"
+                >
+
+                    <div class="nav-label">
+                        ADMINISTRATION
+                    </div>
+
+                    <button
+                        class="nav-item"
+                        data-page="users"
+                    >
+                        <span class="nav-icon">●</span>
+                        User Management
+                    </button>
+
+                </div>
+
+            </nav>
+
+
+            <div class="sidebar-footer">
+
+                <div class="system-status">
+
+                    <span class="status-dot"></span>
+
+                    <div>
+                        <strong>System Online</strong>
+                        <small>Frontend Prototype</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN AREA -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <button
+                    id="menuToggle"
+                    class="menu-toggle"
+                    type="button"
+                >
+                    ☰
+                </button>
+
+                <div class="page-heading">
+
+                    <h1 id="pageTitle">
+                        Dashboard
+                    </h1>
+
+                    <p id="pageSubtitle">
+                        Overview of community disaster response resources
+                    </p>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+                    <button
+                        id="refreshButton"
+                        class="icon-button"
+                        title="Refresh dashboard"
+                    >
+                        ↻
+                    </button>
+
+
+                    <div class="user-menu">
+
+                        <div class="avatar" id="userAvatar">
+                            A
+                        </div>
+
+                        <div class="user-details">
+
+                            <strong id="currentUserName">
+                                Administrator
+                            </strong>
+
+                            <span id="currentUserRole">
+                                Administrator
+                            </span>
+
+                        </div>
+
+                        <button
+                            id="logoutButton"
+                            class="logout-button"
+                            title="Logout"
+                        >
+                            ⇥
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+
+            <div id="pageContent" class="page-content">
+
+                <!-- CONTENT IS RENDERED BY JAVASCRIPT -->
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         MODAL
+    ========================================================== -->
+
+    <div
+        id="modalOverlay"
+        class="modal-overlay hidden"
+    >
+
+        <div
+            id="modal"
+            class="modal"
+        >
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="modalTitle">
+                        Modal
+                    </h2>
+
+                    <p id="modalSubtitle"></p>
+                </div>
+
+                <button
+                    id="modalClose"
+                    class="modal-close"
+                >
+                    ×
+                </button>
+
+            </div>
+
+            <div
+                id="modalBody"
+                class="modal-body"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         TOAST
+    ========================================================== -->
+
+    <div
+        id="toastContainer"
+        class="toast-container"
+    ></div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="app.js"></script>
+
+</body>
+</html>
